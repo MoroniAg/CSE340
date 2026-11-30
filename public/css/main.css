@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
     background-color: #f8f9fa;
     color: #333;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -10,7 +11,7 @@ html, body {
 body {
     nav {
         background-color: #ffffff;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         padding: 1rem 2rem;
         display: flex;
         justify-content: center;
@@ -35,9 +36,10 @@ body {
             position: relative;
             margin-left: 0.5rem;
             margin-right: 0.5rem;
+
             &:hover {
                 color: #007bff;
-                
+
                 &::after {
                     content: '';
                     position: absolute;
@@ -89,9 +91,9 @@ body {
             }
         }
 
-        
 
-        ul > li {
+
+        ul>li {
             list-style: none;
             display: flex;
             align-items: center;
@@ -104,7 +106,7 @@ body {
 
         }
 
-        ul > li a {
+        ul>li a {
             margin: 0 0.5rem 0 0.5rem
         }
 
@@ -119,6 +121,9 @@ body {
 /* Form styling for the new-project form */
 .form-group {
     margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
 }
 
 .form-group label {
@@ -164,21 +169,25 @@ button:hover {
     border: 1px solid transparent;
     border-radius: 4px;
 }
+
 .alert.success {
     color: #155724;
     background-color: #d4edda;
     border-color: #c3e6cb;
 }
+
 .alert.error {
     color: #721c24;
     background-color: #f8d7da;
     border-color: #f5c6cb;
 }
+
 .alert.warning {
     color: #856404;
     background-color: #fff3cd;
     border-color: #ffeeba;
 }
+
 .alert.info {
     color: #0c5460;
     background-color: #d1ecf1;
@@ -189,21 +198,25 @@ button:hover {
     border: 1px solid transparent;
     border-radius: 4px;
 }
+
 .alert.success {
     color: #155724;
     background-color: #d4edda;
     border-color: #c3e6cb;
 }
+
 .alert.error {
     color: #721c24;
     background-color: #f8d7da;
     border-color: #f5c6cb;
 }
+
 .alert.warning {
     color: #856404;
     background-color: #fff3cd;
     border-color: #ffeeba;
 }
+
 .alert.info {
     color: #0c5460;
     background-color: #d1ecf1;
