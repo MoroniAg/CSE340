@@ -1,4 +1,4 @@
-import { getProjectDetails, getUpcomingProjects, createProject, updateProject } from '../models/projects.js';
+import { getProjectDetails, getUpcomingProjects, createProject, updateProject, addProjectVolunteer, removeProjectVolunteer, isProjectVolunteer } from '../models/projects.js';
 import { getCategoriesByProjectId, getCategoriesByServiceProjectId } from '../models/categories.js';
 import { body, validationResult } from 'express-validator';
 import { getAllOrganizations } from '../models/organizations.js';
@@ -43,7 +43,34 @@ const showProjectDetailsPage = async (req, res, next) => {
     }
 
     const categories = await getCategoriesByServiceProjectId(req.params.id);
-    res.render('project', { title: project.title, project, categories });
+    const volunteering = req.session.user
+        ? await isProjectVolunteer(req.params.id, req.session.user.user_id)
+        : false;
+    res.render('project', { title: project.title, project, categories, volunteering });
+};
+
+const processAddProjectVolunteer = async (req, res) => {
+    try {
+        await addProjectVolunteer(req.params.id, req.session.user.user_id);
+        req.flash('success', 'You are now volunteering for this project!');
+    } catch (error) {
+        console.error('Error adding project volunteer:', error);
+        req.flash('error', 'There was an error signing you up for the project.');
+    }
+    res.redirect(`/project/${req.params.id}`);
+};
+
+const processRemoveProjectVolunteer = async (req, res) => {
+    try {
+        await removeProjectVolunteer(req.params.id, req.session.user.user_id);
+        req.flash('success', 'You are no longer volunteering for this project.');
+    } catch (error) {
+        console.error('Error removing project volunteer:', error);
+        req.flash('error', 'There was an error removing you from the project.');
+    }
+
+    const redirectTo = req.get('referer')?.includes('/dashboard') ? '/dashboard' : `/project/${req.params.id}`;
+    res.redirect(redirectTo);
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -129,5 +156,7 @@ export {
     projectValidation,
     updateProject,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    processAddProjectVolunteer,
+    processRemoveProjectVolunteer
 };

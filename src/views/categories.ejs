@@ -7,14 +7,14 @@
 
         <h2>Categories</h2>
         <% if (user && user.role_name === 'admin') { %>
-            <p><a href="/new-category">Add New Category</a></p>
+            <p><a class="button" href="/new-category">Add New Category</a></p>
         <% } %>
         <ul>
             <% categories.forEach((category) => { %>
-                <li>
+                <li class="category">
                     <a href="/category/<%= category.category_id %>"><%= category.category_name %></a>
                     <% if (user && user.role_name === 'admin') { %>
-                        <a href="/edit-category/<%= category.category_id %>">Edit</a>
+                        <a class="update-button" href="/edit-category/<%= category.category_id %>">Edit</a>
                     <% } %>
                 </li>
             <% }); %>

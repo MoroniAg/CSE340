@@ -5,8 +5,8 @@
             <%= project.title %>
         </h1>
         <% if (user && user.role_name === 'admin') { %>
-            <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
-            <a href="/assign-categories/<%= project.project_id %>">Edit Project Categories</a>
+            <a class="update-button" href="/edit-project/<%= project.project_id %>">Edit Project</a>
+            <a class="update-button" href="/assign-categories/<%= project.project_id %>">Edit Project Categories</a>
         <% } %>
         <p>
             <%= project.description ?? '' %>
@@ -17,6 +17,20 @@
         <p><strong>Location:</strong>
             <%= project.location ?? '' %>
         </p>
+        <% if (isLoggedIn) { %>
+            <div class="volunteer-actions">
+                <% if (volunteering) { %>
+                    <p>You are volunteering for this project.</p>
+                    <form action="/project/<%= project.project_id %>/remove-volunteer" method="POST">
+                        <button type="submit" class="delete-button">Remove yourself as a volunteer</button>
+                    </form>
+                <% } else { %>
+                    <form action="/project/<%= project.project_id %>/volunteer" method="POST">
+                        <button type="submit">Volunteer for this project</button>
+                    </form>
+                <% } %>
+            </div>
+        <% } %>
         <p>
             <strong>Partner organization:</strong>
             <a href="/organization/<%= project.organization_id %>">

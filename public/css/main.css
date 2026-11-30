@@ -106,7 +106,8 @@ body {
 
         }
 
-        ul>li a {
+        ul>li a,
+        span {
             margin: 0 0.5rem 0 0.5rem
         }
 
@@ -160,6 +161,90 @@ button {
 
 button:hover {
     background-color: #0056b3;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background-color: #fff;
+}
+
+.users-table th,
+.users-table td {
+    padding: 0.75rem 1rem;
+    border: 1px solid #dfe3e6;
+    text-align: left;
+}
+
+.users-table th {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 600;
+}
+
+.users-table tbody tr:nth-child(even) {
+    background-color: #f1f3f5;
+}
+
+.users-table tbody tr:hover {
+    background-color: #e9f2ff;
+}
+
+.button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+
+.update-button {
+    background-color: #198754;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.update-button:hover {
+    background-color: #146c43;
+}
+
+.delete-button {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.delete-button:hover {
+    background-color: #b02a37;
+}
+
+.category {
+    display: grid;
+    grid-template-columns: 30% 11%;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 30% 10% 30%;
 }
 
 /* Flash message styles */
